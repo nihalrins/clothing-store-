@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KORA ATELIER — Modern Apparel &amp; Studio Form</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo">KORA ATELIER</a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#collection">Collection</a>
+        <a href="#studio-form">Catalog &amp; Order Form</a>
+        <a href="#about">Craft</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-ghost" id="open-form-btn">Add / Order</button>
+        <button type="button" class="bag-trigger" id="open-bag-btn" aria-label="Open shopping bag">
+          <span>Bag</span>
+          <span class="bag-count" id="bag-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Autumn / Winter Edit</p>
+          <h1>Quietly structured essentials for everyday wear.</h1>
+          <p class="hero-sub">
+            Breathable weaves, relaxed tailoring, and adaptable sizing crafted for ease from morning studio hours to evening plans.
+          </p>
+          <div class="hero-cta">
+            <a href="#collection" class="btn-primary">Explore Collection</a>
+            <a href="#studio-form" class="btn-secondary">Submit Listing or Order</a>
+          </div>
+        </div>
+        <div class="hero-frame">
+          <img
+            src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80"
+            alt="Editorial look in structured neutral outerwear and tailored trousers"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section id="collection" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Curated Pieces</p>
+            <h2>The Collection</h2>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Filter by category">
+            <button type="button" class="filter-btn is-active" data-category="All">All</button>
+            <button type="button" class="filter-btn" data-category="Outerwear">Outerwear</button>
+            <button type="button" class="filter-btn" data-category="Knitwear">Knitwear</button>
+            <button type="button" class="filter-btn" data-category="Trousers">Trousers</button>
+          </div>
+        </div>
+
+        <div class="product-grid" id="product-grid"></div>
+      </div>
+    </section>
+
+    <section id="studio-form" class="section section-alt">
+      <div class="container form-layout">
+        <div class="form-intro">
+          <p class="eyebrow">Backend &amp; Operations</p>
+          <h2>Publish a Piece or Place a Custom Order</h2>
+          <p>
+            Use this form to add a new garment directly to the live storefront grid or submit a custom/wholesale order payload ready for your backend API endpoint.
+          </p>
+          <ul class="feature-list">
+            <li>Live storefront sync when adding a garment</li>
+            <li>Validated fields with clear inline status feedback</li>
+            <li>Structured JSON payload preview for backend integration</li>
+          </ul>
+        </div>
+
+        <form class="studio-card" id="backend-form" novalidate>
+          <div class="mode-switch" role="tablist" aria-label="Form mode">
+            <button type="button" class="mode-btn is-active" data-mode="product">Add Garment</button>
+            <button type="button" class="mode-btn" data-mode="order">Direct Order</button>
+          </div>
+
+          <div id="product-fields">
+            <div class="field-row two-col">
+              <div class="field">
+                <label for="item-title">Garment Title</label>
+                <input id="item-title" name="title" type="text" placeholder="e.g. Brushed Linen Overshirt" />
+              </div>
+              <div class="field">
+                <label for="item-category">Category</label>
+                <select id="item-category" name="category">
+                  <option value="Outerwear">Outerwear</option>
+                  <option value="Knitwear">Knitwear</option>
+                  <option value="Trousers">Trousers</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-row two-col">
+              <div class="field">
+                <label for="item-price">Price (INR)</label>
+                <input id="item-price" name="price" type="number" min="100" step="50" placeholder="4990" />
+              </div>
+              <div class="field">
+                <label for="item-image">Image URL (Optional)</label>
+                <input id="item-image" name="imageUrl" type="url" placeholder="https://..." />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="item-note">Fabric &amp; Fit Note</label>
+              <textarea id="item-note" name="note" rows="2" placeholder="Mid-weight cotton twill, relaxed drape"></textarea>
+            </div>
+          </div>
+
+          <div id="order-fields" class="is-hidden">
+            <div class="field-row two-col">
+              <div class="field">
+                <label for="customer-name">Full Name</label>
+                <input id="customer-name" name="customerName" type="text" placeholder="Ananya Menon" />
+              </div>
+              <div class="field">
+                <label for="customer-email">Email Address</label>
+                <input id="customer-email" name="customerEmail" type="email" placeholder="ananya@example.com" />
+              </div>
+            </div>
+
+            <div class="field-row two-col">
+              <div class="field">
+                <label for="order-size">Preferred Size</label>
+                <select id="order-size" name="size">
+                  <option value="XS">XS</option>
+                  <option value="S">S</option>
+                  <option value="M" selected>M</option>
+                  <option value="L">L</option>
+                  <option value="XL">XL</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="order-qty">Quantity</label>
+                <input id="order-qty" name="quantity" type="number" min="1" max="50" value="1" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="order-address">Delivery Address &amp; Notes</label>
+              <textarea id="order-address" name="address" rows="2" placeholder="Street, city, pincode, or tailoring notes"></textarea>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary" id="submit-form-btn">Publish to Storefront</button>
+            <button type="button" class="btn-ghost" id="reset-form-btn">Reset</button>
+          </div>
+
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+
+          <details class="payload-box">
+            <summary>Backend Payload Preview (JSON)</summary>
+            <pre id="payload-preview">{}</pre>
+          </details>
+        </form>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container about-strip">
+        <div>
+          <p class="eyebrow">Adaptable by Design</p>
+          <h3>Built to evolve with your catalog.</h3>
+        </div>
+        <p>
+          Swap colors, fonts, or currency tokens in one stylesheet, connect the form submission handler in <code>app.js</code> to your REST or GraphQL endpoint, and add your own lookbook photography without changing the layout grid.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <aside class="drawer-backdrop" id="bag-drawer" aria-hidden="true">
+    <div class="drawer-panel" role="dialog" aria-label="Shopping bag">
+      <div class="drawer-header">
+        <h3>Shopping Bag</h3>
+        <button type="button" class="icon-btn" id="close-bag-btn" aria-label="Close bag">✕</button>
+      </div>
+      <div class="drawer-body" id="bag-items"></div>
+      <div class="drawer-footer">
+        <div class="bag-total-row">
+          <span>Subtotal</span>
+          <strong id="bag-subtotal">₹0</strong>
+        </div>
+        <button type="button" class="btn-primary full-width" id="checkout-btn">Proceed with Order Details</button>
+      </div>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>KORA ATELIER</span>
+      <span>Thoughtful apparel &amp; adaptable commerce template</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
